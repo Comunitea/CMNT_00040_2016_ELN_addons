@@ -141,6 +141,9 @@
 	<field name="Net_weight_per_unit__g-unit_net_weight" class="java.lang.Float">
 		<fieldDescription><![CDATA[Net_weight_per_unit__g-unit_net_weight]]></fieldDescription>
 	</field>
+	<field name="Net_weight_drained per_unit__g-unit_net_weight_drained" class="java.lang.Float">
+		<fieldDescription><![CDATA[Net_weight_drained_per_unit__g-unit_net_weight_drained]]></fieldDescription>
+	</field>
 	<field name="Unit_total_height__mm-unit_total_height" class="java.lang.Float">
 		<fieldDescription><![CDATA[Unit_total_height__mm-unit_total_height]]></fieldDescription>
 	</field>
@@ -947,6 +950,42 @@ $F{EAN13-ean13}.substring(1, 13) : $F{EAN13-ean13})]]></textFieldExpression>
 					<font isBold="false"/>
 				</textElement>
 				<textFieldExpression class="java.lang.String"><![CDATA[tr($V{L}, "Peso bruto unidad:")]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="10" y="56" width="130" height="14" uuid="55bc6483-94d6-4de1-94f8-0934a47d5faa">
+					<printWhenExpression><![CDATA[$F{Net_weight_drained per_unit__g-unit_net_weight_drained} > 0]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
+					<font isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[tr($V{L}, "Peso escurrido unidad:")]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="192" y="56" width="21" height="14" uuid="6238cb2d-059f-4a23-9c3e-a91574a87fb7">
+					<printWhenExpression><![CDATA[$F{Net_weight_drained per_unit__g-unit_net_weight_drained} > 0]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle" markup="none">
+					<font isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[tr($V{L}, "g")]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" pattern="###0.00;-###0.00" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="140" y="56" width="50" height="14" uuid="67743207-324e-4799-87d1-81fc9ab182f9">
+					<printWhenExpression><![CDATA[$F{Net_weight_drained per_unit__g-unit_net_weight_drained} > 0]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{Net_weight_drained per_unit__g-unit_net_weight_drained}]]></textFieldExpression>
 			</textField>
 		</band>
 		<band height="176">
